@@ -166,8 +166,8 @@ function CVModal({ onClose, lang }) {
 
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           {[
-            { label: "Deutsch", sub: isDE ? "Deutsche Version" : "German version", file: "/Zahir_Hussain_Lebenslauf_DE.pdf", dlName: "Zahir_Hussain_Lebenslauf_DE.pdf", accent: "#3b82f6", accentBg: "rgba(59,130,246,0.06)", accentBorder: "rgba(59,130,246,0.2)" },
-            { label: "English", sub: isDE ? "Englische Version" : "English version", file: "/Zahir_Hussain_CV_EN.pdf", dlName: "Zahir_Hussain_CV_EN.pdf", accent: "#06b6d4", accentBg: "rgba(6,182,212,0.06)", accentBorder: "rgba(6,182,212,0.2)" },
+            { label: "Deutsch", sub: "", file: "/Zahir_Hussain_Lebenslauf_DE.pdf", dlName: "Zahir_Hussain_Lebenslauf_DE.pdf", accent: "#3b82f6", accentBg: "rgba(59,130,246,0.06)", accentBorder: "rgba(59,130,246,0.2)" },
+            { label: "English", sub: "", file: "/Zahir_Hussain_CV_EN.pdf", dlName: "Zahir_Hussain_CV_EN.pdf", accent: "#06b6d4", accentBg: "rgba(6,182,212,0.06)", accentBorder: "rgba(6,182,212,0.2)" },
           ].map((opt) => (
             <a key={opt.label} href={opt.file} target="_blank" rel="noreferrer" onClick={onClose}
               style={{ display: "flex", alignItems: "center", gap: 16, padding: "18px 20px", background: opt.accentBg, border: `1px solid ${opt.accentBorder}`, borderRadius: 16, textDecoration: "none", transition: "all 0.25s ease" }}
@@ -180,7 +180,7 @@ function CVModal({ onClose, lang }) {
               </div>
               <div style={{ flex: 1 }}>
                 <div style={{ fontWeight: 700, fontSize: 15, color: "#e2e8f0" }}>{opt.label}</div>
-                <div style={{ fontSize: 12, color: "#64748b", marginTop: 2 }}>{opt.sub}</div>
+                {opt.sub && <div style={{ fontSize: 12, color: "#64748b", marginTop: 2 }}>{opt.sub}</div>}
               </div>
               <svg width="16" height="16" fill="none" stroke={opt.accent} strokeWidth="2" viewBox="0 0 24 24">
                 <path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
@@ -201,8 +201,8 @@ const translations = {
     nav: ["About", "Experience", "Projects", "Skills", "Contact"],
     navIds: ["about", "experience", "projects", "skills", "contact"],
     badge: "Available for opportunities",
-    heroTitle: "AI Researcher & Intelligent Systems Developer",
-    heroDesc: "Applied AI Engineer working at the intersection of machine learning research and intelligent system development. I design data-driven models and end-to-end AI solutions that transform real-world data into reliable decision support systems, bridging academic research with practical engineering applications.",
+    heroTitle: "AI Engineer & Intelligent Systems Developer",
+    heroDesc: "Applied AI Engineer working at the intersection of machine learning research and intelligent system development. I design models and build AI applications that solve real world problems.",
     heroDescMobile: "Building data-driven AI systems that bridge machine learning research with real-world applications.",
     exploreBtn: "Explore My Work",
     downloadBtn: "View CV",
@@ -223,8 +223,8 @@ const translations = {
       { icon: "📊", title: "Data Systems", desc: "Time-series analysis, large dataset processing, data preparation pipelines" },
     ],
     drivesTitle: "What Drives Me",
-    drivesText: "I focus on applying machine learning to real operational problems. My goal is to build systems where models are not only trained and evaluated, but integrated into software environments where they support practical decision making.",
-    drivesTextMobile: "Applying machine learning to real operational problems and building systems where models move beyond experiments into practical decision-support tools.",
+    drivesText: "What drives me is taking an idea from concept to deployment and improving the product based on how people actually use it. I enjoy understanding real business problems and building AI solutions that solve them.",
+    drivesTextMobile: "I take ideas from concept to deployment and improve products based on real user behaviour. I enjoy understanding business problems and building AI solutions that solve them.",
     whereWorked: "WHERE I'VE WORKED",
     expTitle: "Experience",
     eduTitle: "Education",
@@ -234,37 +234,26 @@ const translations = {
         company: "Technische Hochschule Würzburg-Schweinfurt (THWS)",
         period: "Dec 2025 – Apr 2026",
         points: [
-          "Enhanced a conversational AI assistant within a web application by improving tool interactions and assistant prompt configuration for reliable calendar automation.",
-          "Designed and implemented four AI tool interfaces for calendar management (create, check, update, delete events) by defining tool schemas and connecting backend APIs using Node.js and REST.",
-          "Supported system deployment in a Docker-based environment and implemented an HTTPS proxy solution to enable secure communication between AI tools and backend services.",
+          "Developed and integrated 4 AI tool functions for calendar management, enabling event creation, retrieval, modification and deletion through Node.js and REST APIs.",
+          "Implemented request validation and a 2 minute duplicate detection mechanism to prevent repeated reminders.",
+          "Supported Docker based deployment and implemented an HTTPS proxy for secure communication between the AI assistant and backend services.",
         ],
-        pointsMobile: "Improved a conversational AI assistant by building tool integrations for calendar automation and connecting backend APIs using Node.js. Supported deployment in a Docker environment with secure API communication.",
+        pointsMobile: "Built 4 AI tool functions for calendar management via Node.js and REST APIs. Added request validation and duplicate detection. Supported Docker deployment with secure HTTPS proxy.",
       },
       {
-        role: "CTO – AI & Intelligent Systems",
+        role: "AI Engineer | Early-Stage Startup",
         company: "Reborse Startup",
-        period: "Jun 2025 – Present",
+        period: "Jun 2025 – Nov 2026",
         points: [
-          "Contributed to backend development and system architecture for a platform supporting structured data access and core application services.",
-          "Developed an AI-powered chatbot to assist users with platform interactions and automated responses.",
-          "Designed and evaluated AI system components with focus on inference reliability, backend integration, and scalable application workflows.",
+          "Developed 15+ responsive React pages for a rental marketplace, with early versions tested by 20 users.",
+          "Built and integrated an LLM powered chatbot using REST APIs to support user interactions and automated responses.",
+          "Contributed to frontend and backend development, application testing and integration across the product.",
         ],
-        pointsMobile: "Contributed to backend architecture and developed an AI chatbot to support platform interactions. Focused on reliable AI inference, backend integration, and scalable application workflows.",
-      },
-      {
-        role: "Associate Professional Software Engineer",
-        company: "Vels Construction",
-        period: "Feb 2022 – Feb 2023",
-        points: [
-          "Processed and analyzed structured datasets containing more than 50,000 records using Python.",
-          "Developed automated data workflows and quantitative models that reduced operational downtime by approximately 25%.",
-          "Performed longitudinal data analysis to support operational performance evaluation.",
-        ],
-        pointsMobile: "Analyzed large operational datasets and built automated data workflows using Python. Developed quantitative models that improved operational efficiency and reduced downtime.",
+        pointsMobile: "Built 15+ React pages for a rental marketplace tested by 20 users. Integrated an LLM-powered chatbot via REST APIs. Contributed across frontend, backend and testing.",
       },
     ],
     education: [
-      { level: "MASTER'S DEGREE", degree: "Master's in Artificial Intelligence", school: "THWS Würzburg-Schweinfurt", period: "Mar 2023 – Jan 2026" },
+      { level: "MASTER'S DEGREE", degree: "Master's in Artificial Intelligence", school: "THWS Würzburg-Schweinfurt, Germany", period: "Mar 2023 – Jan 2026" },
       { level: "BACHELOR'S DEGREE", degree: "Bachelor's in Computer Science & Engineering", school: "Kalasalingam University, India", period: "May 2018 – Apr 2022" },
     ],
     whatBuilt: "WHAT I'VE BUILT",
@@ -396,20 +385,28 @@ const translations = {
     ],
     whatIKnow: "TOOLS & LANGUAGES",
     skillsTitle: "Skills",
-    skillsNote: "Actively learning NLP and cloud-based ML deployment on AWS.",
+    skillsNote: "Currently exploring agentic AI, automation and cloud based AI deployment.",
     toolGroups: [
       {
-        category: "Machine Learning & AI",
-        tools: ["Python", "Scikit-learn", "TensorFlow", "Keras", "PyTorch", "NumPy", "Pandas"],
+        category: "Generative & Agentic AI",
+        tools: ["LLMs", "Agentic AI", "Tool Calling", "RAG", "Prompt Engineering", "Vapi", "OpenAI API"],
       },
       {
-        category: "Systems & Development",
-        tools: ["Node.js", "React", "MongoDB", "Firebase", "Docker", "Git", "REST APIs"],
+        category: "Full Stack Development",
+        tools: ["Python", "TypeScript", "JavaScript", "React", "Next.js", "Node.js", "REST APIs"],
+      },
+      {
+        category: "Machine Learning & Data",
+        tools: ["PyTorch", "Scikit-learn", "TensorFlow", "Keras", "NumPy", "Pandas", "SQL"],
+      },
+      {
+        category: "Infrastructure & Developer Tools",
+        tools: ["Docker", "Git", "GitHub", "MongoDB", "Firebase", "Vercel", "Claude Code", "ChatGPT"],
       },
     ],
     languages: [
       { name: "English", code: "C2", level: "Proficient", color: "#06b6d4" },
-      { name: "German", code: "B1", level: "Intermediate", color: "#3b82f6" },
+      { name: "German", code: "B1", level: "B1 Certified · B2 Ongoing", color: "#3b82f6" },
       { name: "Tamil", code: "Native", level: "Native speaker", color: "#10b981" },
     ],
     getInTouch: "GET IN TOUCH",
@@ -436,8 +433,8 @@ const translations = {
     nav: ["Über mich", "Erfahrung", "Projekte", "Fähigkeiten", "Kontakt"],
     navIds: ["about", "experience", "projects", "skills", "contact"],
     badge: "Offen für Stellenangebote",
-    heroTitle: "KI-Forscher & Entwickler Intelligenter Systeme",
-    heroDesc: "Angewandter KI-Ingenieur an der Schnittstelle von ML-Forschung und intelligenter Systementwicklung. Ich entwerfe datengetriebene Modelle und End-to-End-KI-Lösungen, die reale Daten in verlässliche Entscheidungsunterstützungssysteme übersetzen — Brücke zwischen akademischer Forschung und praktischer Ingenieuranwendung.",
+    heroTitle: "KI-Ingenieur & Entwickler Intelligenter Systeme",
+    heroDesc: "Angewandter KI-Ingenieur an der Schnittstelle von ML-Forschung und intelligenter Systementwicklung. Ich entwerfe Modelle und entwickle KI-Anwendungen, die reale Probleme lösen.",
     heroDescMobile: "Aufbau datengetriebener KI-Systeme, die ML-Forschung mit realen Anwendungen verbinden.",
     exploreBtn: "Meine Arbeit entdecken",
     downloadBtn: "Lebenslauf ansehen",
@@ -458,8 +455,8 @@ const translations = {
       { icon: "📊", title: "Datensysteme", desc: "Zeitreihenanalyse, Verarbeitung großer Datensätze, Datenvorbereitung" },
     ],
     drivesTitle: "Was mich antreibt",
-    drivesText: "Ich konzentriere mich auf die Anwendung von maschinellem Lernen auf reale Betriebsprobleme. Mein Ziel ist es, Systeme zu entwickeln, in denen Modelle nicht nur trainiert und bewertet, sondern in Softwareumgebungen integriert werden, wo sie praktische Entscheidungen unterstützen.",
-    drivesTextMobile: "ML auf reale Betriebsprobleme anwenden und Systeme bauen, in denen Modelle über Experimente hinaus zu praktischen Entscheidungswerkzeugen werden.",
+    drivesText: "Was mich antreibt, ist es, eine Idee vom Konzept bis zur Produktionsreife zu bringen und das Produkt auf Basis des tatsächlichen Nutzerverhaltens weiterzuentwickeln. Ich verstehe gerne reale Geschäftsprobleme und entwickle KI-Lösungen, die diese lösen.",
+    drivesTextMobile: "Ich bringe Ideen vom Konzept bis zum Deployment und verbessere Produkte auf Basis echten Nutzerverhaltens. Ich verstehe gerne Geschäftsprobleme und baue KI-Lösungen, die diese lösen.",
     whereWorked: "WO ICH GEARBEITET HABE",
     expTitle: "Erfahrung",
     eduTitle: "Ausbildung",
@@ -469,37 +466,26 @@ const translations = {
         company: "Technische Hochschule Würzburg-Schweinfurt (THWS)",
         period: "Dez. 2025 – Apr. 2026",
         points: [
-          "Einen konversationellen KI-Assistenten in einer Webanwendung verbessert – durch optimierte Tool-Interaktionen und Prompt-Konfiguration für zuverlässige Kalenderautomatisierung.",
-          "Vier KI-Tool-Schnittstellen für die Kalenderverwaltung (Erstellen, Prüfen, Aktualisieren, Löschen von Terminen) entwickelt – durch Definition von Tool-Schemas und Anbindung von Backend-APIs mit Node.js und REST.",
-          "System-Deployment in einer Docker-Umgebung unterstützt und eine HTTPS-Proxy-Lösung implementiert, um sichere Kommunikation zwischen KI-Tools und Backend-Diensten zu gewährleisten.",
+          "4 KI-Tool-Funktionen für die Kalenderverwaltung entwickelt und integriert – Terminerstellung, -abruf, -änderung und -löschung über Node.js und REST APIs.",
+          "Anfrage-Validierung und einen 2-Minuten-Duplikaterkennungsmechanismus implementiert, um wiederholte Erinnerungen zu verhindern.",
+          "Docker-basiertes Deployment unterstützt und einen HTTPS-Proxy für sichere Kommunikation zwischen KI-Assistent und Backend-Diensten implementiert.",
         ],
-        pointsMobile: "Einen KI-Assistenten durch Tool-Integrationen für Kalenderautomatisierung verbessert und Backend-APIs mit Node.js angebunden. Deployment in Docker-Umgebung mit sicherer API-Kommunikation unterstützt.",
+        pointsMobile: "4 KI-Tool-Funktionen für Kalenderverwaltung via Node.js und REST entwickelt. Validierung und Duplikaterkennung implementiert. Docker-Deployment mit sicherem HTTPS-Proxy unterstützt.",
       },
       {
-        role: "CTO – KI & Intelligente Systeme",
+        role: "KI-Ingenieur | Early-Stage-Startup",
         company: "Reborse Startup",
-        period: "Jun. 2025 – Heute",
+        period: "Jun. 2025 – Nov. 2026",
         points: [
-          "Zur Backend-Entwicklung und Systemarchitektur einer Plattform beigetragen, die strukturierten Datenzugriff und Kernanwendungsdienste unterstützt.",
-          "Einen KI-gestützten Chatbot entwickelt, der Nutzern bei Plattforminteraktionen und automatisierten Antworten hilft.",
-          "KI-Systemkomponenten mit Fokus auf Inferenzzuverlässigkeit, Backend-Integration und skalierbare Anwendungs-Workflows konzipiert und bewertet.",
+          "15+ responsive React-Seiten für einen Mietmarktplatz entwickelt, frühe Versionen mit 20 Nutzern getestet.",
+          "Einen LLM-gestützten Chatbot über REST APIs entwickelt und integriert, der Nutzerinteraktionen und automatisierte Antworten unterstützt.",
+          "An Frontend- und Backend-Entwicklung, Anwendungstests und Integration über das gesamte Produkt beigetragen.",
         ],
-        pointsMobile: "Zur Backend-Architektur beigetragen und einen KI-Chatbot für Plattforminteraktionen entwickelt. Fokus auf zuverlässige KI-Inferenz, Backend-Integration und skalierbare Workflows.",
-      },
-      {
-        role: "Softwareentwickler (Associate Professional)",
-        company: "Vels Construction",
-        period: "Feb. 2022 – Feb. 2023",
-        points: [
-          "Strukturierte Datensätze mit mehr als 50.000 Datensätzen mit Python verarbeitet und analysiert.",
-          "Automatisierte Daten-Workflows und quantitative Modelle entwickelt, die die Betriebsausfallzeit um ca. 25 % reduzierten.",
-          "Längsschnittdatenanalyse zur Unterstützung der operativen Leistungsbewertung durchgeführt.",
-        ],
-        pointsMobile: "Große Betriebsdatensätze analysiert und automatisierte Daten-Workflows mit Python entwickelt. Quantitative Modelle gebaut, die Effizienz verbessert und Ausfallzeiten reduziert haben.",
+        pointsMobile: "15+ React-Seiten für einen Mietmarktplatz entwickelt, von 20 Nutzern getestet. LLM-Chatbot via REST APIs integriert. Beiträge zu Frontend, Backend und Testing.",
       },
     ],
     education: [
-      { level: "MASTERABSCHLUSS", degree: "Master in Künstlicher Intelligenz", school: "THWS Würzburg-Schweinfurt", period: "März 2023 – Jan. 2026" },
+      { level: "MASTERABSCHLUSS", degree: "Master in Künstlicher Intelligenz", school: "THWS Würzburg-Schweinfurt, Deutschland", period: "März 2023 – Jan. 2026" },
       { level: "BACHELORABSCHLUSS", degree: "Bachelor in Informatik & Ingenieurwesen", school: "Kalasalingam University, Indien", period: "Mai 2018 – Apr. 2022" },
     ],
     whatBuilt: "WAS ICH GEBAUT HABE",
@@ -627,20 +613,28 @@ const translations = {
     ],
     whatIKnow: "WERKZEUGE & SPRACHEN",
     skillsTitle: "Fähigkeiten",
-    skillsNote: "Aktiv am Lernen: NLP und Cloud-basiertes ML-Deployment auf AWS.",
+    skillsNote: "Derzeit vertiefe ich mich in agentische KI, Automatisierung und Cloud-basiertes KI-Deployment.",
     toolGroups: [
       {
-        category: "Maschinelles Lernen & KI",
-        tools: ["Python", "Scikit-learn", "TensorFlow", "Keras", "PyTorch", "NumPy", "Pandas"],
+        category: "Generative & Agentische KI",
+        tools: ["LLMs", "Agentische KI", "Tool Calling", "RAG", "Prompt Engineering", "Vapi", "OpenAI API"],
       },
       {
-        category: "Systeme & Entwicklung",
-        tools: ["Node.js", "React", "MongoDB", "Firebase", "Docker", "Git", "REST APIs"],
+        category: "Full-Stack-Entwicklung",
+        tools: ["Python", "TypeScript", "JavaScript", "React", "Next.js", "Node.js", "REST APIs"],
+      },
+      {
+        category: "Machine Learning & Daten",
+        tools: ["PyTorch", "Scikit-learn", "TensorFlow", "Keras", "NumPy", "Pandas", "SQL"],
+      },
+      {
+        category: "Infrastruktur & Entwicklerwerkzeuge",
+        tools: ["Docker", "Git", "GitHub", "MongoDB", "Firebase", "Vercel", "Claude Code", "ChatGPT"],
       },
     ],
     languages: [
       { name: "Englisch", code: "C2", level: "Fließend", color: "#06b6d4" },
-      { name: "Deutsch", code: "B1", level: "Mittelstufe", color: "#3b82f6" },
+      { name: "Deutsch", code: "B1", level: "B1 Zertifiziert · B2 Laufend", color: "#3b82f6" },
       { name: "Tamil", code: "Native", level: "Muttersprache", color: "#10b981" },
     ],
     getInTouch: "KONTAKT AUFNEHMEN",
